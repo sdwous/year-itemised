@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026, Itemised — your year as a receipt</title><meta name="description" content="Turn your 2026 into an itemised receipt: wins, lessons, archetype and a shareable poster. Powered by Netlify AI Gateway + Netlify Database.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ffd166'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%233a2a00'>26</text></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#14100a;color:#fff7e6}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 70px}nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:900;letter-spacing:-.03em;font-size:22px}.logo span{color:#ffd166}.pill{border:1px solid #5a4718;border-radius:999px;padding:7px 12px;color:#ffe1a1;font-size:13px;background:#241b08}
+h1{font-size:clamp(42px,7vw,84px);line-height:.95;letter-spacing:-.05em;margin:56px 0 18px}h1 em{color:#ffd166;font-style:normal}
+.sub{font-size:clamp(17px,2.4vw,22px);color:#e6d5ae;max-width:760px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px;align-items:start}@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#241b08,#1a1407);border:1px solid #4a3a12;border-radius:24px;padding:24px}
+label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffd166;display:block;margin:16px 0 8px}
+textarea,input{width:100%;background:#120e05;border:1px solid #5a4718;color:#fff7e6;border-radius:14px;padding:14px;font:inherit}textarea{min-height:104px;resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+input[type=range]{padding:0;accent-color:#ffd166}.stat{display:flex;justify-content:space-between;font-size:14px;color:#e6d5ae;margin-top:14px}
+button{cursor:pointer;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font:inherit}.primary{background:#ffd166;color:#3a2a00;width:100%;margin-top:22px;font-size:17px}.primary:hover{background:#ffe1a1}
+.ghost{background:transparent;color:#ffd166;border:1px solid #5a4718}.small{padding:9px 14px;font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:center}
+.hint{color:#bfa76e;font-size:13px;line-height:1.5}
+/* the receipt */
+.receipt{background:#fffdf4;color:#221a08;border-radius:6px;padding:30px 28px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative;transform:rotate(-1deg)}
+.receipt:before,.receipt:after{content:"";position:absolute;left:0;right:0;height:12px;background:linear-gradient(-45deg,transparent 8px,#fffdf4 0) 0 0/16px 16px repeat-x}
+.receipt:before{top:-11px;transform:scaleY(-1)}.receipt:after{bottom:-11px}
+.receipt h2{text-align:center;margin:0;font-size:26px;letter-spacing:.04em}.center{text-align:center}.dash{border-top:2px dashed #cbbd8f;margin:16px 0}
+.item{display:flex;justify-content:space-between;gap:18px;padding:6px 0;font-size:14.5px;line-height:1.45}.item b{white-space:nowrap}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:900;padding-top:6px}
+.barcode{height:52px;margin:18px auto 6px;max-width:280px;background:repeating-linear-gradient(90deg,#221a08 0 3px,transparent 3px 6px,#221a08 6px 7px,transparent 7px 12px,#221a08 12px 16px,transparent 16px 19px)}
+.story{font-family:Inter,ui-sans-serif,system-ui,sans-serif;line-height:1.65;font-size:15.5px}
+.wall{margin-top:30px}.entry{border:1px solid #4a3a12;border-radius:18px;padding:16px;margin-top:12px;background:#1a1407}.meta{color:#bfa76e;font-size:13px;margin:4px 0 8px}
+.tag{display:inline-block;background:#3a2c0c;color:#ffd166;border-radius:999px;padding:3px 9px;font-size:12px;margin-right:6px}
+footer{color:#9c8752;font-size:13px;margin-top:44px;line-height:1.6}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#ffd166;color:#3a2a00;font-weight:800;padding:13px 20px;border-radius:999px;transition:.3s;z-index:9}.toast.show{transform:translateX(-50%)}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #3a2a0055;border-top-color:#3a2a00;border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes s{to{transform:rotate(360deg)}}
+@media print{body{background:#fff}.card,nav,h1,.sub,.actions,.wall,footer{display:none}.receipt{box-shadow:none;transform:none}}
+</style></head><body><div class="wrap">
+<nav><div class="logo">2026, <span>Itemised.</span></div><div class="pill">Netlify Unwrapped · Year in Review</div></nav>
+<h1>Your year,<br><em>itemised.</em></h1>
+<p class="sub">Spotify gives you minutes. We give you the receipt: every win, lesson and late night of 2026 — priced, totalled, and stamped <b>PAID IN FULL</b>. Print it, share it, pin it above your desk.</p>
+
+<div class="grid">
+<section class="card">
+<div class="row"><div><label for="name">Your name</label><input id="name" placeholder="Alex Rivera"></div>
+<div><label for="role">2026 role</label><input id="role" placeholder="indie builder / new parent / student…"></div></div>
+<label for="wins">Wins — one per line</label><textarea id="wins" placeholder="Shipped my first app&#10;Ran a 10k&#10;Learned to say no"></textarea>
+<label for="lessons">Hard lessons — one per line</label><textarea id="lessons" placeholder="Rest is not a reward&#10;Backups matter"></textarea>
+<div class="stat"><span>Projects shipped</span><b id="vProjects">3</b></div><input type="range" id="projects" min="0" max="30" value="3">
+<div class="stat"><span>People who helped</span><b id="vPeople">5</b></div><input type="range" id="people" min="0" max="50" value="5">
+<div class="stat"><span>Hard days survived</span><b id="vHard">40</b></div><input type="range" id="hard" min="0" max="365" value="40">
+<label for="word">Word of the year</label><input id="word" placeholder="relentless">
+<button class="primary" id="go">Print my receipt →</button>
+<div class="actions" style="justify-content:flex-start"><button class="ghost small" id="demo">Try a demo year</button></div>
+<p class="hint">Free, no login. Your story is written server-side through <b>Netlify AI Gateway</b>; receipts you save live on the public wall in <b>Netlify Database</b>. Only share what you're happy to publish.</p>
+</section>
+
+<section>
+<div class="receipt" id="receipt">
+<h2>★ 2026 ★</h2><p class="center" style="margin:6px 0 0">OFFICIAL RECEIPT OF A YEAR WELL SPENT</p>
+<p class="center" id="rMeta" style="color:#7a6a3d;font-size:13px">customer: you · cashier: time itself</p>
+<div class="dash"></div>
+<p class="center" style="margin:0"><b id="rArchetype">THE QUIET BUILDER</b></p>
+<h3 class="center" id="rHeadline" style="margin:8px 0">Fill in your year, get your receipt</h3>
+<p class="story" id="rStory">Your wins and lessons become line items. Your effort becomes the total. Balance due: none — you already paid with the hard days.</p>
+<div class="dash"></div><div id="rItems"></div><div class="dash"></div>
+<div class="total"><span>TOTAL GROWTH</span><span id="rTotal">—</span></div>
+<div class="item"><span>Balance due</span><b>0.00 — PAID IN FULL</b></div>
+<p class="center" id="rVerdict" style="margin:14px 0 0"></p>
+<div class="barcode" aria-hidden="true"></div><p class="center" style="font-size:12px;color:#7a6a3d;margin:0">2026 · no refunds on lessons learned · thank you, come again in 2027</p>
+</div>
+<div class="actions"><button class="ghost small" id="download" disabled>Download poster (PNG)</button>
+<button class="ghost small" id="save" disabled>Pin to the wall</button>
+<button class="ghost small" onclick="window.print()">Print receipt</button></div>
+<p class="hint center" id="source"></p>
+</section>
+</div>
+
+<section class="card wall"><h2 style="margin:0">The Wall of Receipts</h2><p class="hint">Years other people itemised — stored in Netlify Database, newest first.</p>
+<input id="search" placeholder="Search archetypes, names, wins…" aria-label="Search wall"><div id="wall"><p class="hint">Loading wall…</p></div></section>
+
+<footer>Built for Netlify Unwrapped (Track 2 · Year in Review). Core features run on Netlify AI Gateway (keyless model calls from a Netlify Function) and Netlify Database (Postgres with migrations applied on deploy). Free to use, no account needed.</footer>
+</div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);let current=null,wall=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2600)}
+for(const [r,v] of [['projects','vProjects'],['people','vPeople'],['hard','vHard']])$(r).oninput=()=>$(v).textContent=$(r).value;
+$('demo').onclick=()=>{$('name').value='Alex Rivera';$('role').value='indie builder';$('word').value='relentless';
+ $('wins').value='Shipped my first paid app\nRan a 10k without stopping\nTaught my dad to video-call\nPaid off the credit card';
+ $('lessons').value='Rest is not a reward\nBackups matter — twice\nSaying no is a feature';
+ $('projects').value=6;$('people').value=12;$('hard').value=87;for(const r of['projects','people','hard'])$(r).dispatchEvent(new Event('input'));
+ toast('Demo year loaded — print it')};
+function payload(){return{name:$('name').value,role:$('role').value,wins:$('wins').value,lessons:$('lessons').value,
+ projects:+$('projects').value,people:+$('people').value,hardDays:+$('hard').value,word:$('word').value}}
+function render(r,p){current={...r,...p};
+ $('rMeta').textContent='customer: '+(p.name||'you')+(p.role?' · '+p.role:'')+' · cashier: time itself';
+ $('rArchetype').textContent=(r.archetype||'').toUpperCase();$('rHeadline').textContent=r.headline;$('rStory').textContent=r.story;
+ $('rItems').innerHTML=(r.lineItems||[]).map(i=>`<div class="item"><span>${esc(i.label)}</span><b>${esc(i.value)}</b></div>`).join('');
+ const total=p.projects*120+p.people*45+p.hardDays*7+(p.wins.split('\n').filter(Boolean).length*300);
+ $('rTotal').textContent=total.toLocaleString()+' XP';$('rVerdict').textContent=r.verdict||'';
+ $('source').textContent=r.source==='ai'?'Written by Netlify AI Gateway':'Written locally (gateway warming up)';
+ $('download').disabled=false;$('save').disabled=false;}
+$('go').onclick=async()=>{const p=payload();if(!p.wins.trim()){toast('Add at least one win first');return}
+ $('go').innerHTML='<span class="spin"></span>Printing…';$('go').disabled=true;
+ try{const res=await fetch('/api/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(p)});
+  if(!res.ok)throw new Error(res.status);render(await res.json(),p);
+ }catch(e){const wins=p.wins.split('\n').filter(Boolean),les=p.lessons.split('\n').filter(Boolean);
+  render({archetype:'The Quiet Builder',headline:'A year of showing up',story:'You collected '+wins.length+' win(s) worth itemising and '+les.length+' lesson(s) worth keeping. The receipt does not lie: effort was spent, growth was earned.',
+  lineItems:[...wins.map(w=>({label:w,value:'priceless'})),...les.map(l=>({label:'Lesson: '+l,value:'paid in full'}))].slice(0,8),
+  verdict:'Balance due: none.',source:'local'},p)}
+ $('go').textContent='Print my receipt →';$('go').disabled=false;
+ $('receipt').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('save').onclick=async()=>{if(!current)return;$('save').disabled=true;
+ try{const res=await fetch('/api/entries',{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify({title:current.headline,name:current.name||'Anonymous',team:current.archetype,body:current})});
+  const d=await res.json();toast(d.stored?'Pinned to the wall':'Saved locally (database warming up)');loadWall();
+ }catch(e){toast('Could not save — try again')}$('save').disabled=false};
+$('download').onclick=()=>{if(!current)return;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ x.fillStyle='#14100a';x.fillRect(0,0,1080,1350);x.fillStyle='#fffdf4';x.fillRect(140,70,800,1210);
+ x.fillStyle='#221a08';x.textAlign='center';x.font='900 64px monospace';x.fillText('★ 2026 ★',540,190);
+ x.font='700 30px monospace';x.fillText((current.archetype||'').toUpperCase().slice(0,34),540,270);
+ x.font='900 44px Arial';wrap(x,current.headline,540,350,700,52);
+ x.font='28px monospace';let y=520;for(const i of (current.lineItems||[]).slice(0,7)){x.textAlign='left';x.fillText(String(i.label).slice(0,34),200,y);x.textAlign='right';x.fillText(String(i.value).slice(0,16),880,y);y+=58}
+ x.textAlign='center';x.font='900 40px monospace';x.fillText('PAID IN FULL',540,y+70);
+ x.font='24px monospace';x.fillText('2026, Itemised — no refunds on lessons',540,y+130);
+ const a=document.createElement('a');a.download='2026-itemised.png';a.href=c.toDataURL('image/png');a.click();toast('Poster downloaded')};
+function wrap(x,text,cx,y,maxW,lh){const words=String(text).split(' ');let line='';for(const w of words){if(x.measureText(line+w).width>maxW){x.fillText(line,cx,y);y+=lh;line=''}line+=w+' '}x.fillText(line,cx,y)}
+function renderWall(){const q=$('search').value.toLowerCase();const rows=wall.filter(e=>!q||JSON.stringify(e).toLowerCase().includes(q));
+ $('wall').innerHTML=rows.length?rows.map(e=>`<article class="entry"><b>${esc(e.title)}</b><div class="meta">${esc(e.name)} · ${new Date(e.created_at).toLocaleString()}</div>
+ <span class="tag">${esc(e.team||e.body?.archetype||'')}</span>${e.body?.word?`<span class="tag">word: ${esc(e.body.word)}</span>`:''}
+ <p style="line-height:1.6;margin:10px 0 0">${esc(e.body?.story||e.body?.opener||'')}</p></article>`).join(''):'<p class="hint">No receipts yet — print the first one.</p>'}
+$('search').oninput=renderWall;
+async function loadWall(){try{const r=await fetch('/api/entries');const d=await r.json();wall=d.entries||[]}catch(e){wall=[]}renderWall()}
+loadWall();
+</script></body></html>
